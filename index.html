@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>نظام إدارة الشركة | LedgerPro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">L</div><div><b>LedgerPro</b><small>إدارة الشركة والمخازن</small></div></div>
+  <div class="nav-label">القائمة الرئيسية</div>
+  <button class="nav active" data-page="dashboard">▦ <span>لوحة التحكم</span></button>
+  <button class="nav" data-page="sales">⇧ <span>فواتير المبيعات</span></button>
+  <button class="nav" data-page="purchases">⇩ <span>فواتير المشتريات</span></button>
+  <button class="nav" data-page="products">▤ <span>الأصناف والمخزون</span></button>
+  <button class="nav" data-page="parties">♙ <span>العملاء والموردون</span></button>
+  <button class="nav" data-page="expenses">◈ <span>المصروفات</span></button>
+  <button class="nav" data-page="reports">▥ <span>التقارير</span></button>
+  <div class="sidebar-foot"><span class="dot"></span> يعمل محليًا على هذا المتصفح</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">مساحة العمل / <span id="crumb">نظرة عامة</span></div><h1 id="pageTitle">لوحة التحكم</h1></div><div class="top-actions"><span class="today" id="today"></span><button class="btn ghost" id="exportBtn">تصدير نسخة احتياطية</button></div></header>
+<section id="page-dashboard" class="page active">
+ <div class="welcome"><div><div class="eyebrow light">ملخص النشاط</div><h2>أهلاً بك في إدارة شركتك</h2><p>تابع الحسابات والمبيعات والمخزون من مكان واحد.</p></div><div class="welcome-icon">▦</div></div>
+ <div class="stats">
+  <article class="stat"><span>إجمالي المبيعات</span><strong id="sSales">0 ج.م</strong><small>كل فواتير البيع المسجلة</small></article>
+  <article class="stat"><span>إجمالي المشتريات</span><strong id="sPurchases">0 ج.م</strong><small>كل فواتير الشراء المسجلة</small></article>
+  <article class="stat"><span>المصروفات</span><strong id="sExpenses">0 ج.م</strong><small>المصروفات المسجلة</small></article>
+  <article class="stat"><span>قيمة المخزون</span><strong id="sStock">0 ج.م</strong><small>حسب تكلفة الصنف</small></article>
+ </div>
+ <div class="grid-two"><article class="panel"><div class="panel-head"><div><h3>آخر الحركات</h3><p>أحدث الفواتير والمصروفات</p></div></div><div id="recent" class="table-wrap"></div></article>
+ <article class="panel"><div class="panel-head"><div><h3>تنبيهات المخزون</h3><p>أصناف وصلت إلى حد إعادة الطلب</p></div></div><div id="alerts"></div></article></div>
+ <div class="quick"><button class="quick-card" data-go="sales"><b>＋</b><span>فاتورة مبيعات جديدة</span></button><button class="quick-card" data-go="purchases"><b>＋</b><span>فاتورة مشتريات جديدة</span></button><button class="quick-card" data-go="products"><b>＋</b><span>إضافة صنف للمخزون</span></button><button class="quick-card" data-go="expenses"><b>＋</b><span>تسجيل مصروف</span></button></div>
+</section>
+<section id="page-sales" class="page">
+ <div class="section-head"><div><h2>فواتير المبيعات</h2><p>تسجيل المبيعات وتحديث رصيد المخزون تلقائيًا.</p></div><button class="btn primary" id="newSale">＋ فاتورة مبيعات</button></div>
+ <div class="panel"><div class="toolbar"><input id="saleSearch" placeholder="ابحث برقم الفاتورة أو العميل..."></div><div id="salesTable" class="table-wrap"></div></div>
+</section>
+<section id="page-purchases" class="page">
+ <div class="section-head"><div><h2>فواتير المشتريات</h2><p>تسجيل الوارد من الموردين وإضافته للمخزون.</p></div><button class="btn primary" id="newPurchase">＋ فاتورة مشتريات</button></div>
+ <div class="panel"><div class="toolbar"><input id="purchaseSearch" placeholder="ابحث برقم الفاتورة أو المورد..."></div><div id="purchasesTable" class="table-wrap"></div></div>
+</section>
+<section id="page-products" class="page">
+ <div class="section-head"><div><h2>الأصناف والمخزون</h2><p>إدارة كميات وتكاليف وأسعار البيع.</p></div><button class="btn primary" id="newProduct">＋ إضافة صنف</button></div>
+ <div class="panel"><div class="toolbar"><input id="productSearch" placeholder="ابحث باسم الصنف أو الكود..."><span class="muted" id="productCount"></span></div><div id="productsTable" class="table-wrap"></div></div>
+</section>
+<section id="page-parties" class="page">
+ <div class="section-head"><div><h2>العملاء والموردون</h2><p>دفتر بيانات الأطراف المتعامل معها.</p></div><button class="btn primary" id="newParty">＋ إضافة جهة</button></div>
+ <div class="panel"><div id="partiesTable" class="table-wrap"></div></div>
+</section>
+<section id="page-expenses" class="page">
+ <div class="section-head"><div><h2>المصروفات</h2><p>سجل المصروفات التشغيلية والإدارية.</p></div><button class="btn primary" id="newExpense">＋ تسجيل مصروف</button></div>
+ <div class="panel"><div id="expensesTable" class="table-wrap"></div></div>
+</section>
+<section id="page-reports" class="page">
+ <div class="section-head"><div><h2>التقارير المالية</h2><p>ملخص سريع للحركة المالية والمخزون.</p></div><button class="btn ghost" onclick="window.print()">طباعة التقرير</button></div>
+ <div class="stats"><article class="stat"><span>صافي المبيعات</span><strong id="rSales">0</strong></article><article class="stat"><span>تكلفة المشتريات</span><strong id="rPurchases">0</strong></article><article class="stat"><span>المصروفات</span><strong id="rExpenses">0</strong></article><article class="stat"><span>الفرق قبل تكلفة البضاعة</span><strong id="rNet">0</strong></article></div>
+ <div class="panel"><h3>ملخص المخزون</h3><div id="stockReport" class="table-wrap"></div></div>
+ <p class="note">تنبيه: هذا ملخص تشغيلي مبسط وليس دفتر أستاذ أو ميزانية قانونية معتمدة.</p>
+</section>
+<footer>LedgerPro <span>•</span> نسخة أولية قابلة للتطوير</footer>
+</main></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><h3 id="modalTitle"></h3><button class="x" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
